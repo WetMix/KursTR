@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../buildMultiTargeting/DocumentGenerator.Web.props" />
+</Project>

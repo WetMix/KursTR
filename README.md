@@ -17,13 +17,3 @@
 - Controllers / Views — MVC-интерфейс и REST API
 - Tests — модульные тесты
 
-## Запуск
-```bash
-dotnet restore
-dotnet build
-dotnet test
-dotnet run --project DocumentGenerator.Web
-```
-
-Откройте URL, который будет указан в терминале.
-REST API: `GET /api/documents`, `GET /api/documents/{id}`, `POST /api/documents`.

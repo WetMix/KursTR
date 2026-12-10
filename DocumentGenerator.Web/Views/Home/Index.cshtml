@@ -1,0 +1,31 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Главная";
+}
+<h1 class="mb-4">Система формирования документов</h1>
+<p class="text-muted">Создание текстовых документов и подготовка материалов для рассылок.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted">Документов</div><div class="display-6">@Model.Statistics.Count</div></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted">Всего символов</div><div class="display-6">@Model.Statistics.TotalCharacters</div></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted">Средняя длина</div><div class="display-6">@Model.Statistics.AverageCharacters.ToString("F1")</div></div></div></div>
+    <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="text-muted">Мин. / макс.</div><div class="display-6">@Model.Statistics.MinimumCharacters / @Model.Statistics.MaximumCharacters</div></div></div></div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4">Последние документы</h2>
+    <a class="btn btn-primary" asp-controller="Documents" asp-action="Create">Создать документ</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Название</th><th>Тип</th><th>Дата создания</th></tr></thead>
+    <tbody>
+    @foreach (var document in Model.RecentDocuments)
+    {
+        <tr>
+            <td>@document.Title</td>
+            <td>@document.GetDocumentType()</td>
+            <td>@document.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>

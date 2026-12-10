@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/out/
+**/publish/
+**/.vs/
+**/.idea/
+**/*.user
+**/*.db
+**/*.db-shm
+**/*.db-wal
+TestResults/
+.git/
+.gitignore
+README.md
+Dockerfile
+**/Dockerfile
+docker-compose.yml

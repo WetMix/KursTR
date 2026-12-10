@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: DocumentGenerator.Web/Dockerfile
+    image: documentgenerator-web:1.0
+    container_name: docgen-web
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Data Source=/data/documents.db"
+    volumes:
+      - docgen-data:/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      dockerfile: DocumentGenerator.Tests/Dockerfile
+    image: documentgenerator-tests:1.0
+    profiles: ["test"]
+    volumes:
+      - ./TestResults:/test-results
+
+volumes:
+  docgen-data:

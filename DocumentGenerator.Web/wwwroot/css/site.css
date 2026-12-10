@@ -1,0 +1,6 @@
+html { font-size: 14px; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #f7f8fa; }
+main { flex: 1; }
+.stat-card, .form-panel { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.form-panel { max-width: 760px; padding: 1.5rem; }
+.table { background: #fff; }

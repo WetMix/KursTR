@@ -1,0 +1,17 @@
+@model IEnumerable<DocumentGenerator.Web.Models.Recipient>
+@{
+    ViewData["Title"] = "Получатели";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Получатели</h1>
+    <a class="btn btn-primary" asp-action="Create">Добавить получателя</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>ФИО</th><th>Email</th><th>Организация</th></tr></thead>
+    <tbody>
+    @foreach (var recipient in Model)
+    {
+        <tr><td>@recipient.FullName</td><td>@recipient.Email</td><td>@recipient.Organization</td></tr>
+    }
+    </tbody>
+</table>
